@@ -26,10 +26,9 @@ class NotePage extends StatefulWidget {
 }
 
 class _NotePageState extends State<NotePage> {
-  final List<String> _notes = []; // เก็บโน้ตทั้งหมด
+  final List<String> _notes = [];
   final TextEditingController _controller = TextEditingController();
 
-  // ฟังก์ชันเพิ่มโน้ต
   void _addNote() {
     if (_controller.text.isNotEmpty) {
       setState(() {
@@ -39,7 +38,6 @@ class _NotePageState extends State<NotePage> {
     }
   }
 
-  // ฟังก์ชันแก้ไขโน้ต
   void _editNote(int index) {
     TextEditingController editController =
         TextEditingController(text: _notes[index]);
@@ -58,9 +56,7 @@ class _NotePageState extends State<NotePage> {
           ),
           actions: [
             TextButton(
-              onPressed: () {
-                Navigator.pop(context); // ปิด dialog
-              },
+              onPressed: () => Navigator.pop(context),
               child: const Text("ยกเลิก"),
             ),
             ElevatedButton(
@@ -72,7 +68,7 @@ class _NotePageState extends State<NotePage> {
                   setState(() {
                     _notes[index] = editController.text;
                   });
-                  Navigator.pop(context); // ปิด dialog หลังบันทึก
+                  Navigator.pop(context);
                 }
               },
               child: const Text("อัพเดต"),
@@ -83,7 +79,6 @@ class _NotePageState extends State<NotePage> {
     );
   }
 
-  // ฟังก์ชันลบโน้ต พร้อมยืนยันก่อนลบ
   void _deleteNoteConfirm(int index) {
     showDialog(
       context: context,
@@ -93,9 +88,7 @@ class _NotePageState extends State<NotePage> {
           content: const Text("คุณแน่ใจหรือไม่ว่าต้องการลบโน้ตนี้?"),
           actions: [
             TextButton(
-              onPressed: () {
-                Navigator.pop(context); // ปิด dialog
-              },
+              onPressed: () => Navigator.pop(context),
               child: const Text("ยกเลิก"),
             ),
             ElevatedButton(
@@ -106,7 +99,7 @@ class _NotePageState extends State<NotePage> {
                 setState(() {
                   _notes.removeAt(index);
                 });
-                Navigator.pop(context); // ปิด dialog หลังลบ
+                Navigator.pop(context);
               },
               child: const Text("ลบ"),
             ),
@@ -124,10 +117,9 @@ class _NotePageState extends State<NotePage> {
         centerTitle: true,
         backgroundColor: Colors.pinkAccent.shade100,
       ),
-      backgroundColor: const Color(0xFFFFF0F5), // สีพื้นหลังชมพูพาสเทล
+      backgroundColor: const Color(0xFFFFF0F5),
       body: Column(
         children: [
-          // ช่องกรอกโน้ต
           Padding(
             padding: const EdgeInsets.all(12.0),
             child: Row(
@@ -146,7 +138,7 @@ class _NotePageState extends State<NotePage> {
                 const SizedBox(width: 8),
                 ElevatedButton(
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.pink.shade200, // ปุ่มโทนชมพู
+                    backgroundColor: Colors.pink.shade200,
                   ),
                   onPressed: _addNote,
                   child: const Text("เพิ่ม"),
@@ -155,7 +147,6 @@ class _NotePageState extends State<NotePage> {
             ),
           ),
           const SizedBox(height: 10),
-          // รายการโน้ต
           Expanded(
             child: _notes.isEmpty
                 ? const Center(
@@ -179,11 +170,13 @@ class _NotePageState extends State<NotePage> {
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               IconButton(
-                                icon: const Icon(Icons.edit, color: Colors.blue),
+                                icon:
+                                    const Icon(Icons.edit, color: Colors.blue),
                                 onPressed: () => _editNote(index),
                               ),
                               IconButton(
-                                icon: const Icon(Icons.delete, color: Colors.red),
+                                icon:
+                                    const Icon(Icons.delete, color: Colors.red),
                                 onPressed: () => _deleteNoteConfirm(index),
                               ),
                             ],
